@@ -25,7 +25,7 @@ En una sesión sin interfaz gráfica, reemplaza `file.choose()` por la ruta al a
 
 ## Ejemplo 1. Ajustar el modelo y examinar la selección
 
-Simulamos una respuesta Fréchet con tres predictores. En los datos generados, `x1` y `x3` afectan al índice de cola condicional. La matriz `X` contiene solo los predictores y `fit_ddp()` agrega el intercepto internamente.
+Simulamos una respuesta Fréchet con tres predictores. En los datos generados, `x1` y `x3` afectan a la escala condicional, y el índice de cola es común a todas las observaciones. La matriz `X` contiene solo los predictores y `fit_ddp()` agrega el intercepto internamente.
 
 ```r
 library(ddpRV)
@@ -33,9 +33,9 @@ library(ddpRV)
 X <- sim_design(n = 120, p = 3, seed = 271)$X
 datos <- sim_regression(
   X,
-  beta = c(0.5, -0.8, 0, 0.8),
+  beta = c(0.5, 1.8, 0, -1.6),
   family = "frechet",
-  index = "tail"
+  index = "scale"
 )
 
 set.seed(371)
@@ -70,7 +70,8 @@ data.frame(
   x1_alto = q_alto$predictive
 )
 
-grilla <- exp(seq(log(1), log(30), length.out = 100))
+limite <- max(q_bajo$predictive, q_alto$predictive)
+grilla <- exp(seq(log(1), log(limite), length.out = 100))
 s_bajo <- predict_survival(ajuste, x = perfil_bajo, grid = grilla)
 s_alto <- predict_survival(ajuste, x = perfil_alto, grid = grilla)
 
@@ -81,7 +82,7 @@ legend("topright", legend = c("x1 = -1", "x1 = 1"),
        lty = c(1, 2), col = c("#184E77", "#B14B26"), bty = "n")
 ```
 
-La columna `predictive` proviene de invertir la función de supervivencia predictiva. Los campos `lower` y `upper` de cada objeto resumen la incertidumbre posterior puntual de los cuantiles o de las probabilidades de excedencia.
+El campo `predictive` proviene de invertir la función de supervivencia predictiva. Los campos `lower` y `upper` de cada objeto resumen la incertidumbre posterior puntual de los cuantiles o de las probabilidades de excedencia.
 
 ## Ayuda y material de reproducción
 
