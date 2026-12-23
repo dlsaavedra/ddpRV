@@ -1,0 +1,26 @@
+Package: ddpRV
+Type: Package
+Title: Bayesian Model Selection for Regularly Varying Responses via
+        Log-Transformation
+Version: 0.3.2
+Authors@R: c(
+    person("Daniel", "Saavedra", email = "dlsaavedra@uc.cl", role = c("aut", "cre")),
+    person("Cristian", "Capetillo", email = "cjcapetillo@uc.cl", role = "aut"),
+    person("Luis", "Gutiérrez", email = "llgutier@uc.cl", role = "aut"))
+Description: Predictor selection and conditional density estimation for positive
+    responses with regularly varying tails. The log-response is modeled with a
+    linear dependent Dirichlet process mixture of Laplace (or Gaussian) kernels,
+    with a spike-and-slab base measure whose model indicator is shared by all
+    mixture components and a prior on the model space (Womack, Bernoulli or
+    beta-binomial). Includes the simulation designs, benchmarks and analyses
+    needed to reproduce the numerical results of the accompanying manuscript.
+License: GPL-3
+Encoding: UTF-8
+LazyData: true
+Depends: R (>= 4.2)
+Imports: Rcpp (>= 1.0.10), stats, utils, graphics
+LinkingTo: Rcpp, RcppArmadillo
+Suggests: testthat (>= 3.0.0), VGAM, future, future.apply, coda,
+        ggplot2
+Config/testthat/edition: 3
+RoxygenNote: 7.3.1

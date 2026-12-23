@@ -1,0 +1,11 @@
+.DS_Store
+.Rhistory
+.Rapp.history
+.RData
+.Rproj.user/
+ddpRV_*.tar.gz
+ddpRV_*.zip
+ddpRV.Rcheck/
+src/*.o
+src/*.so
+src/*.dll
