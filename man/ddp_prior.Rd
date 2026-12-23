@@ -26,3 +26,8 @@ Base measure \eqn{\beta \mid \sigma^2 \sim N(\mu_0, \tau\sigma^2 I)},
 parameter \eqn{M \sim Gamma(a_M, b_M)} (shape and rate). Defaults are those
 of Section 6.1 of the manuscript (Version 3).
 }
+\examples{
+# Intercept and two slopes, with prior mean 2 for the concentration M.
+ddp_prior(mu0 = c(0, 0, 0), tau = 5, a_sigma2 = 3, b_sigma2 = 1,
+          a_M = 2, b_M = 1)
+}

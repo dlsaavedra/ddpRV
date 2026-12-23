@@ -1,3 +1,4 @@
 ^\.github$
 ^\.gitignore$
 ^GUIA\.md$
+^ddpRV_.*\.tar\.gz$

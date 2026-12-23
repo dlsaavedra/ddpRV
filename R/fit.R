@@ -11,6 +11,10 @@
 #' @param a_sigma2,b_sigma2 Shape and scale of the inverse-gamma prior on the
 #'   kernel scale \eqn{\sigma^2}.
 #' @param a_M,b_M Shape and rate of the gamma prior on \eqn{M}.
+#' @examples
+#' # Intercept and two slopes, with prior mean 2 for the concentration M.
+#' ddp_prior(mu0 = c(0, 0, 0), tau = 5, a_sigma2 = 3, b_sigma2 = 1,
+#'           a_M = 2, b_M = 1)
 #' @return A list.
 #' @export
 ddp_prior <- function(mu0 = 0, tau = 10, a_sigma2 = 2, b_sigma2 = 1, a_M = 0.1, b_M = 0.1) {
@@ -127,6 +131,13 @@ ddp_init <- function(gamma = NULL, n_clusters = 2, M = 1, s = NULL, v = NULL) {
 #' @param init Initial values, see [ddp_init()].
 #' @param scale_y Standardize the log-response before fitting (as in the manuscript).
 #' @return An object of class `ddpsel`.
+#' @examples
+#' X <- sim_design(n = 60, p = 2, seed = 12)$X
+#' y <- sim_regression(X, beta = c(0.5, 2, 0),
+#'                     family = "frechet", index = "scale")$y
+#' set.seed(21)
+#' fit <- fit_ddp(y, X, mcmc = ddp_mcmc(n_iter = 600, burn = 200, thin = 4))
+#' summary(fit)
 #' @export
 fit_ddp <- function(y, X, kernel = c("laplace", "gaussian"), model_prior = model_prior_womack(1),
                     prior = ddp_prior(), mcmc = ddp_mcmc(), init = ddp_init(), scale_y = TRUE) {

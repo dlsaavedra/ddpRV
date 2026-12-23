@@ -90,6 +90,18 @@ summarize_draws <- function(mat, level) {
 #'   posterior `median`; the posterior mean of an extreme quantile can be
 #'   dominated by a few draws and is not recommended as a point estimate.
 #' @name predictive
+#' @examples
+#' X <- sim_design(n = 60, p = 2, seed = 12)$X
+#' y <- sim_regression(X, beta = c(0.5, 2, 0),
+#'                     family = "frechet", index = "scale")$y
+#' set.seed(21)
+#' fit <- fit_ddp(y, X, mcmc = ddp_mcmc(n_iter = 600, burn = 200, thin = 4))
+#'
+#' x <- c(1, 0)
+#' grid <- c(1, 2, 4, 8)
+#' predict_density(fit, x = x, grid = grid)
+#' predict_survival(fit, x = x, grid = grid)
+#' predict_quantile(fit, x = x, probs = c(0.90, 0.95))
 NULL
 
 #' @rdname predictive

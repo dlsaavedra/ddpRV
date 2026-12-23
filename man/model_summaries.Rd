@@ -28,3 +28,13 @@ hpm(fit)
 \description{
 Posterior summaries on the model space
 }
+\examples{
+X <- sim_design(n = 60, p = 2, seed = 12)$X
+y <- sim_regression(X, beta = c(0.5, 2, 0),
+                    family = "frechet", index = "scale")$y
+set.seed(21)
+fit <- fit_ddp(y, X, mcmc = ddp_mcmc(n_iter = 600, burn = 200, thin = 4))
+inclusion_probs(fit)
+model_probs(fit, top = 3)
+hpm(fit)
+}

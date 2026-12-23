@@ -12,7 +12,6 @@ PRIOR   <- ddp_prior(mu0 = 0, tau = 10, a_sigma2 = 2, b_sigma2 = 1, a_M = 0.1, b
 MCMC_S1 <- ddp_mcmc(n_iter = 10000, burn = 2000, thin = 3)
 MCMC_S2 <- ddp_mcmc(n_iter = 50000, burn = 2000, thin = 3)
 MCMC_S3 <- ddp_mcmc(n_iter = 10000, burn = 2000, thin = 3)
-MCMC_EEG <- ddp_mcmc(n_iter = 50000, burn = 2000, thin = 3, n_anneal = 500, anneal_every = 50)
 MCMC_V3 <- ddp_mcmc_v3(n_iter = 10000, burn = 2000, thin = 3)
 REPS    <- 1:100
 # Signs of the coefficients in Scenario 1: "alternating" as stated in the

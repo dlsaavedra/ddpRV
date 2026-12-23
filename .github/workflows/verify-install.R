@@ -1,4 +1,4 @@
-tarball <- normalizePath("ddpRV_0.3.2.tar.gz", winslash = "/", mustWork = TRUE)
+tarball <- normalizePath("ddpRV_0.3.3.tar.gz", winslash = "/", mustWork = TRUE)
 lib <- tempfile("ddprv-lib-")
 dir.create(lib)
 .libPaths(c(lib, .libPaths()))
@@ -24,7 +24,7 @@ status <- system2(r, c("CMD", "INSTALL", "-l", shQuote(lib), shQuote(tarball)))
 stopifnot(status == 0L)
 
 library(ddpRV, lib.loc = lib)
-stopifnot(packageVersion("ddpRV", lib.loc = lib) == "0.3.2",
+stopifnot(packageVersion("ddpRV", lib.loc = lib) == "0.3.3",
           "ddpRV" %in% names(getLoadedDLLs()))
 cat("Native library:", getLoadedDLLs()[["ddpRV"]][["path"]], "\n")
 

@@ -29,3 +29,10 @@ probability of a model depends only on its size, so the specification
 stores the log prior probability of a single model of each size
 \eqn{k = 0, \ldots, p}.
 }
+\examples{
+p <- 3
+size <- 0:p
+prior <- model_prior_betabinom(a = 1, b = 2)
+# Sum over the models of each size.
+exp(lchoose(p, size) + log_prior_by_size(prior, p))
+}

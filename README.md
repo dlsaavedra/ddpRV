@@ -1,17 +1,17 @@
 # ddpRV
 
-[Guía de instalación y ejemplos en español](GUIA.md) · [Release v0.3.2](https://github.com/dlsaavedra/ddpRV/releases/tag/v0.3.2)
+[Guía de instalación y ejemplos en español](GUIA.md)
 
 `ddpRV` selects predictors and estimates the conditional distribution of a positive response with a regularly varying tail. It fits a linear dependent Dirichlet process mixture of Laplace or Gaussian kernels to the log-response. The mixture components share a model indicator, and a spike-and-slab base measure sets excluded coefficients to zero. The package reports posterior inclusion probabilities, survival curves, and predictive quantiles on the original response scale.
 
-## Install version 0.3.2
+## Install version 0.3.3
 
-You need R 4.2 or later. The file `ddpRV_0.3.2.tar.gz` contains the source package, so R compiles its C++ routines during installation.
+You need R 4.2 or later. The file `ddpRV_0.3.3.tar.gz` contains the source package, so R compiles its C++ routines during installation.
 
 - **Windows x64.** Install the Rtools version that matches your version of R. For example, use Rtools45 with R 4.5 or 4.6. R detects Rtools automatically when you use the default installation location. [Rtools on CRAN](https://cran.r-project.org/bin/windows/Rtools/)
 - **Linux.** Install the compilers and R development libraries. On Ubuntu or Debian, if you have administrator privileges, run `sudo apt install r-base-dev`. This package pulls in the dependencies needed to compile and link against BLAS and LAPACK.
 
-Download `ddpRV_0.3.2.tar.gz` from [release v0.3.2 on GitHub](https://github.com/dlsaavedra/ddpRV/releases/tag/v0.3.2). The repository is private, so you need GitHub access to download the file. You can also use an existing copy of the archive.
+Use the source archive `ddpRV_0.3.3.tar.gz`. To create it from a checkout, run `R CMD build ddpRV` from the parent directory.
 
 Open a new R session and select the archive when the file picker opens.
 
@@ -23,7 +23,7 @@ library(ddpRV)
 packageVersion("ddpRV")
 ```
 
-In a session without a graphical interface, replace `file.choose()` with the path to the archive. For example, use `"ddpRV_0.3.2.tar.gz"` if the file is in the working directory. For this release, `packageVersion("ddpRV")` should return `0.3.2`.
+In a session without a graphical interface, replace `file.choose()` with the path to the archive. For example, use `"ddpRV_0.3.3.tar.gz"` if the file is in the working directory. For this release, `packageVersion("ddpRV")` should return `0.3.3`.
 
 ## Example 1. Fit the model and examine predictor selection
 
@@ -175,7 +175,7 @@ plot_trace(chains)
 | `gamma`, `n_clusters`, `M`, `s`, `v` | Set the initial model, number of components, concentration, allocations, and latent scales. Supply one allocation per observation to override `n_clusters`. Initial latent scales apply to the augmented Laplace sampler. Use `init = ddp_init(...)` for a single `fit_ddp()` call and `inits` for multiple chains. |
 | `n_iter`, `burn`, `thin`, `keep_alloc`, `alloc_thin`, `verbose` | Set run length, burn-in, retention, and progress messages. Here each chain retains 600 posterior draws and stores the allocations for every fifth retained draw. |
 | `n_gamma_flips`, `n_split_merge`, `n_split_merge_anneal` | In the augmented Laplace and Gaussian samplers, these control single-predictor model moves and merge-split moves outside and inside annealing, respectively. |
-| `anneal_every`, `n_anneal`, `anneal_tmin` | Set the proposal interval, number of annealing steps, and smallest positive variance multiplier. Use `NULL` for the package's choices of `n_anneal` or `anneal_tmin`. With annealing enabled, the slope entries of `mu0` must be zero. Version 0.3.2 also enforces zero slope means in the direct Laplace sampler when annealing is disabled. |
+| `anneal_every`, `n_anneal`, `anneal_tmin` | Set the proposal interval, number of annealing steps, and smallest positive variance multiplier. Use `NULL` for the package's choices of `n_anneal` or `anneal_tmin`. With annealing enabled, the slope entries of `mu0` must be zero. Version 0.3.3 also enforces zero slope means in the direct Laplace sampler when annealing is disabled. |
 | `laplace_method`, `exact_theta`, `m_aux` | The direct Laplace sampler uses `m_aux` auxiliary components in Neal's Algorithm 8. The augmented Laplace sampler uses `exact_theta` to add a component-parameter update that integrates out the latent scales. |
 | `update_M`, `update_v` | Keep these enabled to sample `M` and, for augmented Laplace, the latent scales. Setting either to `FALSE` in the applicable sampler conditions on the corresponding starting values. |
 
@@ -216,4 +216,4 @@ Use `scale = "log"` for summaries on the log-response scale. Setting `include_ba
 
 ## Help and reproduction materials
 
-See `?ddpRV::fit_ddp`, `?ddpRV::ddp_prior`, `?ddpRV::model_priors`, `?ddpRV::ddp_mcmc`, `?ddpRV::predict_quantile`, and `?ddpRV::eeg` in R. The manuscript's reproduction scripts are in `inst/reproduce`. After installation, find them with `system.file("reproduce", package = "ddpRV")`.
+See `?ddpRV::fit_ddp`, `?ddpRV::ddp_prior`, `?ddpRV::model_priors`, `?ddpRV::ddp_mcmc`, and `?ddpRV::predict_quantile` in R. The scripts for the simulation studies are in `inst/reproduce`. After installation, find them with `system.file("reproduce", package = "ddpRV")`.

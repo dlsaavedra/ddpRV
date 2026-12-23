@@ -217,37 +217,6 @@ run_scenario3 <- function(n, reps = 1:100, out_dir = "results/scenario3", pars =
   }, parallel = parallel)
 }
 
-#' EEG data
-#'
-#' Spectral power of alpha- and beta-band electroencephalography recordings
-#' of 30 participants under six conditions (Palacios Ramirez et al., 2025).
-#'
-#' @format A data frame with 7,506 rows: `alpha` and `beta` (spectral power,
-#'   \eqn{\mu V^2}), `condition` (factor with levels Mathematics, Relaxation,
-#'   Music, Color, Video, Relax and think), `id` and `time`.
-"eeg"
-
-#' Fit the EEG application
-#'
-#' @param band `"alpha"` or `"beta"`.
-#' @param kernel,model_prior,prior,mcmc Passed to [fit_ddp()].
-#' @param seed Seed.
-#' @param init Initial values, see [ddp_init()]; chains are run from the null and
-#'   the full model to check convergence.
-#' @return A `ddpsel` fit, with predictors the indicators of each condition
-#'   relative to Mathematics.
-#' @export
-run_eeg <- function(band = c("alpha", "beta"), kernel = "laplace", model_prior = model_prior_womack(1),
-                    prior = ddp_prior(), mcmc = ddp_mcmc(50000, 2000, 3, n_anneal = 500, anneal_every = 50),
-                    seed = 1, init = ddp_init()) {
-  band <- match.arg(band)
-  X <- stats::model.matrix(~ condition, data = ddpRV::eeg)[, -1]
-  colnames(X) <- sub("^condition", "", colnames(X))
-  set.seed(seed)
-  fit_ddp(ddpRV::eeg[[band]], X, kernel = kernel, model_prior = model_prior, prior = prior, mcmc = mcmc,
-          init = init)
-}
-
 #' Collect saved replicate results
 #'
 #' @param out_dir Directory with RDS files.

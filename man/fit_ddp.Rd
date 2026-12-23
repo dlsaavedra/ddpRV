@@ -42,3 +42,11 @@ spike-and-slab base measure with a model indicator shared by all
 components, and a prior on the model space. Sampling follows Algorithm 1
 (Section 5.1 and Supplementary Section S5).
 }
+\examples{
+X <- sim_design(n = 60, p = 2, seed = 12)$X
+y <- sim_regression(X, beta = c(0.5, 2, 0),
+                    family = "frechet", index = "scale")$y
+set.seed(21)
+fit <- fit_ddp(y, X, mcmc = ddp_mcmc(n_iter = 600, burn = 200, thin = 4))
+summary(fit)
+}

@@ -2,7 +2,7 @@ Package: ddpRV
 Type: Package
 Title: Bayesian Model Selection for Regularly Varying Responses via
         Log-Transformation
-Version: 0.3.2
+Version: 0.3.3
 Authors@R: c(
     person("Daniel", "Saavedra", email = "dlsaavedra@uc.cl", role = c("aut", "cre")),
     person("Cristian", "Capetillo", email = "cjcapetillo@uc.cl", role = "aut"),
@@ -12,11 +12,10 @@ Description: Predictor selection and conditional density estimation for positive
     linear dependent Dirichlet process mixture of Laplace (or Gaussian) kernels,
     with a spike-and-slab base measure whose model indicator is shared by all
     mixture components and a prior on the model space (Womack, Bernoulli or
-    beta-binomial). Includes the simulation designs, benchmarks and analyses
-    needed to reproduce the numerical results of the accompanying manuscript.
+    beta-binomial). Includes simulation designs and benchmarks for evaluating
+    model selection, conditional survival probabilities, and tail quantiles.
 License: GPL-3
 Encoding: UTF-8
-LazyData: true
 Depends: R (>= 4.2)
 Imports: Rcpp (>= 1.0.10), stats, utils, graphics
 LinkingTo: Rcpp, RcppArmadillo

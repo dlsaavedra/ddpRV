@@ -2,14 +2,14 @@
 
 `ddpRV` permite seleccionar predictores y estimar la distribución condicional de una respuesta positiva. El modelo ajusta una mezcla de procesos de Dirichlet dependientes a la log-respuesta y permite calcular probabilidades de inclusión, funciones de supervivencia y cuantiles predictivos en la escala original.
 
-## Instalar la versión 0.3.2
+## Instalar la versión 0.3.3
 
-Se necesita R 4.2 o posterior. El archivo `ddpRV_0.3.2.tar.gz` contiene el código fuente y R compila las rutinas C++ durante la instalación.
+Se necesita R 4.2 o posterior. El archivo `ddpRV_0.3.3.tar.gz` contiene el código fuente y R compila las rutinas C++ durante la instalación.
 
 - **Windows x64.** Instala la versión de Rtools que corresponda a tu versión de R. Por ejemplo, usa Rtools45 con R 4.5 o 4.6. Si instalas Rtools en la ubicación que propone el instalador, R lo detecta automáticamente. [Rtools en CRAN](https://cran.r-project.org/bin/windows/Rtools/)
 - **Linux.** Instala las herramientas de compilación y las bibliotecas de desarrollo de R. En Ubuntu o Debian, si tienes permisos de administración, ejecuta `sudo apt install r-base-dev`. Este paquete incluye las dependencias necesarias para compilar y enlazar las rutinas con BLAS y LAPACK.
 
-Descarga `ddpRV_0.3.2.tar.gz` desde [la versión 0.3.2 en GitHub](https://github.com/dlsaavedra/ddpRV/releases/tag/v0.3.2). El repositorio es privado, así que necesitas acceso en GitHub para descargarlo. Si ya tienes una copia, puedes usarla directamente.
+Usa el archivo fuente `ddpRV_0.3.3.tar.gz`. Para generarlo desde una copia del repositorio, ejecuta `R CMD build ddpRV` desde la carpeta que contiene el paquete.
 
 En una sesión nueva de R, selecciona el archivo cuando se abra el cuadro de diálogo.
 
@@ -21,7 +21,7 @@ library(ddpRV)
 packageVersion("ddpRV")
 ```
 
-En una sesión sin interfaz gráfica, reemplaza `file.choose()` por la ruta al archivo, por ejemplo `"ddpRV_0.3.2.tar.gz"` si está en el directorio de trabajo. Para esta versión, `packageVersion("ddpRV")` debe devolver `0.3.2`.
+En una sesión sin interfaz gráfica, reemplaza `file.choose()` por la ruta al archivo, por ejemplo `"ddpRV_0.3.3.tar.gz"` si está en el directorio de trabajo. Para esta versión, `packageVersion("ddpRV")` debe devolver `0.3.3`.
 
 ## Ejemplo 1. Ajustar el modelo y examinar la selección
 
@@ -173,7 +173,7 @@ plot_trace(chains)
 | `gamma`, `n_clusters`, `M`, `s`, `v` | Fijan el modelo, el número de componentes, la concentración, las asignaciones y las escalas latentes iniciales. Un vector `s` con una asignación por observación reemplaza a `n_clusters`. Las escalas latentes se usan en el muestreador Laplace aumentado. Para una sola cadena, usa `init = ddp_init(...)` en `fit_ddp()`. Para varias, usa `inits`. |
 | `n_iter`, `burn`, `thin`, `keep_alloc`, `alloc_thin`, `verbose` | Controlan la duración, el descarte inicial, las iteraciones que se guardan y los mensajes de avance. Aquí se conservan 600 iteraciones por cadena y se guardan las asignaciones cada cinco iteraciones conservadas. |
 | `n_gamma_flips`, `n_split_merge`, `n_split_merge_anneal` | En los muestreadores gaussiano y Laplace aumentado, controlan los cambios de un predictor a la vez y las fusiones y divisiones de componentes fuera y dentro del annealing, respectivamente. |
-| `anneal_every`, `n_anneal`, `anneal_tmin` | Fijan el intervalo entre propuestas, el número de pasos de annealing y el menor multiplicador positivo de la varianza. Usa `NULL` para que el paquete elija `n_anneal` o `anneal_tmin`. Con annealing, las medias de las pendientes en `mu0` deben ser cero. En la versión 0.3.2, el muestreador Laplace directo exige medias cero para las pendientes incluso cuando se desactiva el annealing. |
+| `anneal_every`, `n_anneal`, `anneal_tmin` | Fijan el intervalo entre propuestas, el número de pasos de annealing y el menor multiplicador positivo de la varianza. Usa `NULL` para que el paquete elija `n_anneal` o `anneal_tmin`. Con annealing, las medias de las pendientes en `mu0` deben ser cero. En la versión 0.3.3, el muestreador Laplace directo exige medias cero para las pendientes incluso cuando se desactiva el annealing. |
 | `laplace_method`, `exact_theta`, `m_aux` | El muestreador Laplace directo usa `m_aux` componentes auxiliares en el Algoritmo 8 de Neal. En el muestreador Laplace aumentado, `exact_theta` agrega una actualización de los parámetros de las componentes con las escalas latentes integradas. |
 | `update_M`, `update_v` | Déjalos activados para muestrear `M` y, con Laplace aumentado, las escalas latentes. Fijar alguno en `FALSE` en el muestreador correspondiente condiciona en el valor inicial de esa variable. |
 
@@ -214,4 +214,4 @@ Usa `scale = "log"` para obtener los resúmenes en la escala de la log-respuesta
 
 ## Ayuda y material de reproducción
 
-Consulta `?ddpRV::fit_ddp`, `?ddpRV::ddp_prior`, `?ddpRV::model_priors`, `?ddpRV::ddp_mcmc`, `?ddpRV::predict_quantile` y `?ddpRV::eeg` en R. Para encontrar los scripts del manuscrito después de instalar, usa `system.file("reproduce", package = "ddpRV")`.
+Consulta `?ddpRV::fit_ddp`, `?ddpRV::ddp_prior`, `?ddpRV::model_priors`, `?ddpRV::ddp_mcmc` y `?ddpRV::predict_quantile` en R. Para encontrar los scripts de las simulaciones después de instalar, usa `system.file("reproduce", package = "ddpRV")`.

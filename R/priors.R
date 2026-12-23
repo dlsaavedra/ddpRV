@@ -10,6 +10,12 @@
 #' @param a,b Parameters of the beta-binomial prior.
 #' @return An object of class `ddp_model_prior`.
 #' @name model_priors
+#' @examples
+#' p <- 3
+#' size <- 0:p
+#' prior <- model_prior_betabinom(a = 1, b = 2)
+#' # Sum over the models of each size.
+#' exp(lchoose(p, size) + log_prior_by_size(prior, p))
 NULL
 
 #' @rdname model_priors

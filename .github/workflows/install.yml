@@ -1,4 +1,4 @@
-name: Install ddpRV 0.3.2
+name: Install ddpRV 0.3.3
 on: [workflow_dispatch]
 
 permissions:
@@ -25,11 +25,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download v0.3.2 --repo "$env:GITHUB_REPOSITORY" --pattern "ddpRV_0.3.2.tar.gz"
+          gh release download v0.3.3 --repo "$env:GITHUB_REPOSITORY" --pattern "ddpRV_0.3.3.tar.gz"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          $sha256 = (Get-FileHash ddpRV_0.3.2.tar.gz -Algorithm SHA256).Hash.ToLowerInvariant()
+          $sha256 = (Get-FileHash ddpRV_0.3.3.tar.gz -Algorithm SHA256).Hash.ToLowerInvariant()
           Write-Output "SHA-256: $sha256"
-          if ($sha256 -ne '1fbc3c88e305998d5104a1448bf33c8ce62e564917c5b546743123b8d810d8d7') {
+          if ($sha256 -ne 'ba224e3e15ef53f4b7cd78d6413e56d0d8d08e9bf7d37c92fbc667053409dcfa') {
             throw "Archive hash differs from the original"
           }
       - name: Install source tarball and run C++ sampler
