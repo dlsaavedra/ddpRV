@@ -1,6 +1,6 @@
 # ddpRV
 
-[Guía de instalación y ejemplos en español](GUIA.md)
+[Guía de instalación y ejemplos en español](GUIA.md) · [Reference manual for 0.3.3 (PDF)](https://github.com/dlsaavedra/ddpRV/releases/download/v0.3.3/ddpRV.pdf)
 
 `ddpRV` selects predictors and estimates the conditional distribution of a positive response with a regularly varying tail. It fits a linear dependent Dirichlet process mixture of Laplace or Gaussian kernels to the log-response. The mixture components share a model indicator, and a spike-and-slab base measure sets excluded coefficients to zero. The package reports posterior inclusion probabilities, survival curves, and predictive quantiles on the original response scale.
 
